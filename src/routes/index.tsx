@@ -265,7 +265,6 @@ function AutoplayReel({ reel }: { reel: { number: string; video: string; poster?
         <source src={reel.video} type="video/mp4" />
       </video>
       <div className="reel-badges">
-        <span className="reel-badge"><Instagram size={16} aria-hidden="true" /> Reel</span>
         <Button
           type="button"
           size="sm"
