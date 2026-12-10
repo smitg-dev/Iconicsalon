@@ -1,0 +1,762 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  CalendarDays,
+  Check,
+  Copy,
+  Instagram,
+  Menu,
+  Pause,
+  Play,
+  Scissors,
+  Sparkles,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import colourAsset from "@/assets/iconic-salon-colour.webp";
+import interiorAsset from "@/assets/iconic-salon-interior.webp";
+import receptionAsset from "@/assets/iconic-salon-reception.webp";
+import stylistAsset from "@/assets/iconic-salon-stylist.webp";
+import reelFourAsset from "@/assets/iconic-reel-owner-04.mp4";
+import reelFiveAsset from "@/assets/iconic-reel-owner-05.mp4";
+import reelSixAsset from "@/assets/iconic-reel-owner-06.mp4";
+import reelSevenAsset from "@/assets/iconic-reel-owner-07.mp4";
+import reelEightAsset from "@/assets/iconic-reel-owner-08.mp4";
+import galleryOneAsset from "@/assets/iconic-gallery-01.jpg";
+import galleryTwoAsset from "@/assets/iconic-gallery-02.jpg";
+import galleryThreeAsset from "@/assets/iconic-gallery-03.jpg";
+import galleryFourAsset from "@/assets/iconic-gallery-04.jpg";
+import galleryFiveAsset from "@/assets/iconic-gallery-05.jpg";
+import gallerySixAsset from "@/assets/iconic-gallery-06.jpg";
+import gallerySevenAsset from "@/assets/iconic-gallery-07.jpg";
+
+type ServiceCategory = "hair" | "colour" | "spa" | "skin" | "wax" | "hands" | "bridal";
+
+type ServiceItem = {
+  name: string;
+  price: string;
+  description: string;
+};
+
+type ServiceGroup = {
+  id: ServiceCategory;
+  label: string;
+  eyebrow: string;
+  description: string;
+  services: ServiceItem[];
+};
+
+const serviceGroups: ServiceGroup[] = [
+  {
+    id: "hair",
+    label: "Haircut & style",
+    eyebrow: "Cut, shape, finish",
+    description: "The right shape, a considered consultation, and a finish that feels easy to wear.",
+    services: [
+      { name: "Normal cut & style", price: "₹500", description: "Custom cut, wash and blow finish · 45 min" },
+      { name: "Change of style", price: "₹800", description: "A complete restyle shaped around you · 60 min" },
+      { name: "Kids’ haircut", price: "₹350", description: "A comfortable, classic cut for little ones · 30 min" },
+      { name: "Kids’ advance cut", price: "₹450", description: "A modern fade or a trend-led style · 35 min" },
+      { name: "Styling blow dry", price: "₹400", description: "Polished volume, movement and shine · 30 min" },
+      { name: "Ironing", price: "₹500+", description: "A sleek, pin-straight styling finish · 35 min" },
+      { name: "Tongs / curls", price: "₹600+", description: "Defined curls and soft, glamorous waves · 45 min" },
+      { name: "Hair wash", price: "₹200", description: "A refreshing cleanse and condition · 15 min" },
+      { name: "Flex", price: "₹100", description: "A quick styling touch-up · 10 min" },
+    ],
+  },
+  {
+    id: "colour",
+    label: "Hair colour",
+    eyebrow: "Tone, depth, dimension",
+    description: "From a subtle refresh to a bigger change, colour starts with a conversation about your hair.",
+    services: [
+      { name: "Global colour", price: "From ₹1,500", description: "All-over colour chosen for your tone and finish" },
+      { name: "Highlights", price: "From ₹2,000", description: "Bright, soft dimension with a tailored placement" },
+      { name: "Balayage", price: "By consultation", description: "A blended, lived-in colour with natural movement" },
+    ],
+  },
+  {
+    id: "spa",
+    label: "Hair spa & rituals",
+    eyebrow: "Care for your hair",
+    description: "A little time to reset, with a treatment chosen for how your hair feels today.",
+    services: [
+      { name: "Hair spa & steam", price: "From ₹600", description: "Deep conditioning with a soothing steam ritual" },
+      { name: "Warm oil head massage", price: "From ₹500", description: "A restorative scalp and head massage" },
+      { name: "Keratin wash", price: "₹350", description: "A smooth, nourishing wash and condition" },
+    ],
+  },
+  {
+    id: "skin",
+    label: "Clean up & facials",
+    eyebrow: "A fresh-faced feeling",
+    description: "Gentle skin rituals to leave you feeling refreshed, never rushed.",
+    services: [
+      { name: "Clean up", price: "From ₹350", description: "A fresh, simple reset for your skin" },
+      { name: "Classic facial", price: "From ₹700", description: "A relaxing facial chosen for your skin" },
+      { name: "Threading", price: "From ₹70", description: "Neat, precise shaping and clean-up" },
+    ],
+  },
+  {
+    id: "wax",
+    label: "Waxing & threading",
+    eyebrow: "Smooth, clean finish",
+    description: "Thoughtful, comfortable grooming with care at every step.",
+    services: [
+      { name: "Waxing & threading", price: "From ₹70", description: "A smooth finish and precise shaping" },
+      { name: "Brazilian & Lipo wax", price: "By consultation", description: "A personal consultation for your preferred service" },
+    ],
+  },
+  {
+    id: "hands",
+    label: "Hands & feet",
+    eyebrow: "A moment for yourself",
+    description: "Unwind with a tidy, unhurried manicure or pedicure.",
+    services: [
+      { name: "Manicure", price: "From ₹500", description: "Shape, care and a polished finish" },
+      { name: "Pedicure", price: "From ₹500", description: "A relaxing refresh for tired feet" },
+      { name: "Spa pedicure", price: "By consultation", description: "A longer, more indulgent foot-care ritual" },
+    ],
+  },
+  {
+    id: "bridal",
+    label: "Bridal & occasion",
+    eyebrow: "Your moment, your look",
+    description: "A personal consultation for the days you want to feel especially like yourself.",
+    services: [
+      { name: "Bridal / party look", price: "By consultation", description: "A thoughtful look plan for your celebration" },
+      { name: "Hair smoothening / keratin", price: "By consultation", description: "A personal consultation for your chosen finish" },
+    ],
+  },
+];
+
+const navigation = [
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Our approach", href: "#approach" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Reels", href: "#reels" },
+  { label: "Visit", href: "#booking" },
+];
+
+const reelItems = [
+  {
+    number: "01",
+    video: reelFourAsset,
+    category: "Haircut",
+    title: "Layered cut with face-framing volume",
+  },
+  {
+    number: "02",
+    video: reelFiveAsset,
+    category: "Colour",
+    title: "Soft balayage on long waves",
+  },
+  {
+    number: "03",
+    video: reelSixAsset,
+    category: "Colour",
+    title: "Chocolate brown glow-up",
+  },
+  {
+    number: "04",
+    video: reelSevenAsset,
+    category: "Salon tour",
+    title: "Inside the salon: offers & pedicure",
+  },
+  {
+    number: "05",
+    video: reelEightAsset,
+    category: "Bardoli town",
+    title: "Must-try salon in Bardoli",
+  },
+];
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Iconic Unisex Salon | Hair, Colour & Beauty" },
+      {
+        name: "description",
+        content:
+          "Discover haircuts, styling, colour, hair care and beauty rituals at Iconic Unisex Salon. Find a look that feels like you.",
+      },
+      { property: "og:title", content: "Iconic Unisex Salon | Hair, Colour & Beauty" },
+      {
+        property: "og:description",
+        content: "Haircuts, colour, care and beauty for every version of you at Iconic Unisex Salon.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function AutoplayReel({ reel }: { reel: { number: string; video: string; poster?: string; category: string; title: string } }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          void video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  function togglePlayback() {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play().catch(() => undefined);
+      return;
+    }
+    video.pause();
+  }
+
+  function toggleMute() {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setIsMuted(video.muted);
+  }
+
+  return (
+    <figure className="reel-tile" key={reel.number}>
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        playsInline
+        preload="metadata"
+        muted={isMuted}
+        aria-label={`Reel ${reel.number}: ${reel.title}`}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)}
+      >
+        <source src={reel.video} type="video/mp4" />
+      </video>
+      <div className="reel-badges">
+        <span className="reel-badge"><Instagram size={16} aria-hidden="true" /> Reel</span>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="reel-badge reel-sound-toggle"
+          aria-label={isMuted ? "Turn sound on" : "Turn sound off"}
+          aria-pressed={!isMuted}
+          onClick={toggleMute}
+        >
+          {isMuted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+          {isMuted ? "Sound off" : "Sound on"}
+        </Button>
+      </div>
+      <figcaption className="reel-caption">
+        <span>{reel.category}</span>
+        <h3>{reel.title}</h3>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Index() {
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>("hair");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedService, setSelectedService] = useState("Normal cut & style");
+  const [bookingRequest, setBookingRequest] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const selectedGroup = serviceGroups.find((group) => group.id === activeCategory);
+  const allServices = serviceGroups
+    .flatMap((group) => group.services)
+    .filter((service, index, list) => list.findIndex((item) => item.name === service.name) === index);
+
+  function prepareBooking(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const guestName = String(formData.get("guestName") ?? "").trim();
+    const date = String(formData.get("preferredDate") ?? "");
+    const time = String(formData.get("preferredTime") ?? "");
+    const request = `Hello Iconic Unisex Salon, I’m ${guestName}. I’d like to request ${selectedService} on ${date} in the ${time}. Please let me know if that works.`;
+    setBookingRequest(request);
+    setCopied(false);
+    setCopyError(false);
+  }
+
+  async function copyBookingRequest() {
+    try {
+      await navigator.clipboard.writeText(bookingRequest);
+      setCopied(true);
+      setCopyError(false);
+    } catch {
+      setCopyError(true);
+      setCopied(false);
+    }
+  }
+
+  function chooseService(serviceName: string) {
+    setSelectedService(serviceName);
+  }
+
+  return (
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      <header className="site-header">
+        <div className="site-header__inner">
+          <a className="brand-lockup" href="#top" aria-label="Iconic Unisex Salon home">
+            <span className="brand-mark" aria-hidden="true"><Scissors size={19} /></span>
+            <span className="brand-name-wrap">
+              <span className="brand-name">Iconic</span>
+              <span className="brand-subtitle">UNISEX SALON</span>
+            </span>
+          </a>
+
+          <nav className="desktop-nav" aria-label="Main navigation">
+            {navigation.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="site-header__actions">
+            <Button asChild size="lg" className="header-book-button">
+              <a href="#booking"><Sparkles /> Book a visit</a>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="mobile-menu-toggle"
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? <X /> : <Menu />}
+            </Button>
+          </div>
+        </div>
+        <nav className={`mobile-nav ${menuOpen ? "mobile-nav--open" : ""}`} aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              {item.label}<ArrowRight size={16} />
+            </a>
+          ))}
+          <Button asChild className="mobile-nav__book">
+            <a href="#booking" onClick={() => setMenuOpen(false)}>Book a visit</a>
+          </Button>
+        </nav>
+      </header>
+
+      <main>
+        <section className="salon-hero" aria-labelledby="hero-title">
+          <img className="salon-hero__image" src={interiorAsset} alt="Warm, arched mirrors and styling chairs inside a modern salon" />
+          <div className="salon-hero__content container">
+            <p className="eyebrow eyebrow--gold"><span /> A little more you</p>
+            <h1 id="hero-title">A look that<br />feels like you.</h1>
+            <p className="salon-hero__lede">
+              Haircuts, colour, care and beauty rituals for every version of you. Come in for a refresh, leave feeling unmistakably yourself.
+            </p>
+            <div className="salon-hero__actions">
+              <Button asChild size="lg" className="hero-primary-button">
+                <a href="#booking">Book a visit <ArrowRight /></a>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="hero-secondary-button">
+                <a href="#services">Explore services</a>
+              </Button>
+            </div>
+            <div className="hero-notes" aria-label="Salon services">
+              <span><Scissors size={16} /> Cuts & styling</span>
+              <span><Sparkles size={16} /> Colour & care</span>
+              <span><Check size={16} /> Unisex, always</span>
+            </div>
+          </div>
+          <a className="hero-scroll-link" href="#about" aria-label="Scroll to about Iconic">
+            <span>Scroll to discover</span><span className="hero-scroll-line" />
+          </a>
+        </section>
+
+        <div className="service-ribbon" aria-label="Salon services">
+          <div className="service-ribbon__track">
+            {[...serviceGroups, ...serviceGroups].map((group, index) => (
+              <span key={`${group.id}-${index}`}><i />{group.label}</span>
+            ))}
+          </div>
+        </div>
+
+        <section id="about" className="about-section section-space">
+          <div className="container about-grid">
+            <div className="about-copy">
+              <p className="eyebrow"><span /> About Iconic</p>
+              <h2>Good hair is personal.<br /><em>So are we.</em></h2>
+              <p className="section-lede">
+                Iconic is a space to slow down, be listened to, and leave with a look that feels right for you. We bring thoughtful technique to everyday cuts, colour transformations and the little rituals that make a visit feel special.
+              </p>
+              <p className="about-secondary-copy">
+                No one-size-fits-all answers. Just a good consultation, honest recommendations, and care for the person in the chair.
+              </p>
+              <Button asChild variant="link" className="text-link-button">
+                <a href="#approach">A little about our approach <ArrowRight /></a>
+              </Button>
+              <div className="about-principles">
+                <div><span>01</span><p>Listen first</p></div>
+                <div><span>02</span><p>Make it personal</p></div>
+                <div><span>03</span><p>Finish with care</p></div>
+              </div>
+            </div>
+            <div className="about-mosaic">
+              <figure className="about-mosaic__main">
+                <img src={receptionAsset} alt="A welcoming salon reception with warm wood details" loading="lazy" />
+                <figcaption>Make yourself at home.</figcaption>
+              </figure>
+              <figure className="about-mosaic__inset">
+                <img src={stylistAsset} alt="A stylist carefully shaping a client's hair" loading="lazy" />
+              </figure>
+              <div className="about-mosaic__seal" aria-label="A space made for you">
+                <span>Made for</span><strong>you</strong><Sparkles size={17} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="services-section section-space">
+          <div className="container">
+            <div className="section-heading section-heading--row">
+              <div>
+                <p className="eyebrow"><span /> Services & prices</p>
+                <h2>Find your next<br /><em>feel-good ritual.</em></h2>
+              </div>
+              <p className="section-lede section-heading__aside">
+                From a quick tidy-up to a full change of pace, find the service that fits your day.
+              </p>
+            </div>
+
+            <div className="service-tabs" role="tablist" aria-label="Service categories">
+              {serviceGroups.map((group) => (
+                <Button
+                  key={group.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeCategory === group.id}
+                  variant={activeCategory === group.id ? "default" : "ghost"}
+                  className={`service-tab ${activeCategory === group.id ? "service-tab--active" : ""}`}
+                  onClick={() => setActiveCategory(group.id)}
+                >
+                  {group.label}
+                </Button>
+              ))}
+            </div>
+
+            <div className="service-content">
+              <div className="service-list-wrap" role="tabpanel">
+                {selectedGroup ? (
+                  <>
+                    <div className="service-list-heading">
+                      <p className="eyebrow">{selectedGroup.eyebrow}</p>
+                      <p>{selectedGroup.description}</p>
+                    </div>
+                    <div className="service-list">
+                      {selectedGroup.services.map((service) => (
+                        <article className="service-row" key={service.name}>
+                          <div className="service-row__main">
+                            <h3>{service.name}</h3>
+                            <p>{service.description}</p>
+                          </div>
+                          <div className="service-row__action">
+                            <strong>{service.price}</strong>
+                            <Button
+                              asChild
+                              variant="ghost"
+                              size="sm"
+                              className="service-book-link"
+                              onClick={() => chooseService(service.name)}
+                            >
+                              <a href="#booking" aria-label={`Book ${service.name}`}>
+                                Book <ArrowRight size={15} />
+                              </a>
+                            </Button>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                    <p className="price-note">Colour and treatment prices vary by hair length and finish. We’ll confirm your price before we begin.</p>
+                  </>
+                ) : null}
+              </div>
+              <figure className="service-photo">
+                <img src={stylistAsset} alt="A stylist working carefully on a client's haircut" loading="lazy" />
+                <figcaption><span>01 / 07</span> Considered care, from the first hello.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="approach" className="approach-section section-space">
+          <div className="container approach-grid">
+            <div className="approach-heading">
+              <p className="eyebrow eyebrow--gold"><span /> The Iconic feeling</p>
+              <h2>Considered care.<br /><em>Every single visit.</em></h2>
+              <p>Because the best result starts before the first snip.</p>
+            </div>
+            <div className="approach-list">
+              <article>
+                <span className="approach-number">01</span>
+                <div><h3>We listen before we style.</h3><p>Your routine, your references, your real life — it all matters.</p></div>
+                <Sparkles aria-hidden="true" />
+              </article>
+              <article>
+                <span className="approach-number">02</span>
+                <div><h3>Advice that feels like you.</h3><p>Recommendations are made for your hair, your skin and your comfort.</p></div>
+                <Scissors aria-hidden="true" />
+              </article>
+              <article>
+                <span className="approach-number">03</span>
+                <div><h3>Good work, no guesswork.</h3><p>We talk through the service and price before we get started.</p></div>
+                <Check aria-hidden="true" />
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="gallery" className="gallery-section section-space">
+          <div className="container">
+            <div className="section-heading section-heading--row">
+              <div>
+                <p className="eyebrow"><span /> Inside Iconic</p>
+                <h2>A space for<br /><em>your next chapter.</em></h2>
+              </div>
+              <p className="section-lede section-heading__aside">A little glimpse of the details, the care and the good hair days waiting for you.</p>
+            </div>
+            <div className="gallery-grid">
+              <figure className="gallery-tile gallery-tile--wide">
+                <img src={interiorAsset} alt="Arched mirrors and warm wood inside the salon" loading="lazy" />
+                <figcaption><span>01</span> A calm chair, a fresh start.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--portrait">
+                <img src={colourAsset} alt="Long brunette hair with soft caramel colour and glossy waves" loading="lazy" />
+                <figcaption><span>02</span> A little light, a lot of movement.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--small">
+                <img src={receptionAsset} alt="A warm, welcoming salon reception" loading="lazy" />
+                <figcaption><span>03</span> Stay a little.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--wide">
+                <img src={galleryOneAsset} alt="Iconic Unisex Salon reception lounge and product display" loading="lazy" />
+                <figcaption><span>04</span> Welcome to Iconic.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--portrait">
+                <img src={galleryTwoAsset} alt="Color bar and hair wash station at Iconic Unisex Salon" loading="lazy" />
+                <figcaption><span>05</span> The Color Bar &amp; wash lounge.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--small">
+                <img src={galleryThreeAsset} alt="Iconic Unisex Salon marble reception desk" loading="lazy" />
+                <figcaption><span>06</span> Check in, slow down.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--portrait">
+                <img src={galleryFourAsset} alt="Stylists working at arched illuminated mirrors" loading="lazy" />
+                <figcaption><span>07</span> Precision at every station.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--wide">
+                <img src={galleryFiveAsset} alt="Sunlit wash chairs and color bar" loading="lazy" />
+                <figcaption><span>08</span> Calm corners for hair rituals.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--portrait">
+                <img src={gallerySixAsset} alt="Color bar and pedicure lounge" loading="lazy" />
+                <figcaption><span>09</span> Head-to-toe care.</figcaption>
+              </figure>
+              <figure className="gallery-tile gallery-tile--small">
+                <img src={gallerySevenAsset} alt="Pedicure chairs and lounge area" loading="lazy" />
+                <figcaption><span>10</span> Relax in our pedicure lounge.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <section id="reels" className="reels-section section-space">
+          <div className="container">
+            <div className="section-heading section-heading--row">
+              <div>
+                <p className="eyebrow"><span /> Reels from Iconic</p>
+                <h2>Small moments,<br /><em>big feelings.</em></h2>
+              </div>
+              <p className="section-lede section-heading__aside">A pause in the day, shared in a few short scenes.</p>
+            </div>
+            <div className="reels-grid">
+              {reelItems.map((reel) => <AutoplayReel key={reel.number} reel={reel} />)}
+            </div>
+          </div>
+        </section>
+
+        <section className="quote-section">
+          <div className="container quote-section__inner">
+            <p className="eyebrow eyebrow--gold"><span /> A good visit begins here</p>
+            <blockquote>“The right look doesn’t change who you are.<br /><em>It lets you show up as more of it.”</em></blockquote>
+            <Button asChild variant="outline" size="lg" className="quote-button">
+              <a href="#booking">Let’s find your look <ArrowRight /></a>
+            </Button>
+          </div>
+        </section>
+
+        <section id="faq" className="faq-section section-space">
+          <div className="container faq-grid">
+            <div className="faq-heading">
+              <p className="eyebrow"><span /> Good to know</p>
+              <h2>Questions,<br /><em>answered.</em></h2>
+              <p>Wondering what to book? Start here, then tell us what you have in mind.</p>
+              <Button asChild variant="link" className="text-link-button">
+                <a href="#booking">Ask for a consultation <ArrowRight /></a>
+              </Button>
+            </div>
+            <div className="faq-list">
+              <details open>
+                <summary>How do I choose the right service?<span /></summary>
+                <p>Choose the closest match, and we’ll talk through your goals and routine before we begin.</p>
+              </details>
+              <details>
+                <summary>Are you a unisex salon?<span /></summary>
+                <p>Yes. Iconic welcomes everyone for cuts, styling, colour, treatments and beauty services.</p>
+              </details>
+              <details>
+                <summary>Will I know the price before we start?<span /></summary>
+                <p>Absolutely. We’ll confirm your service and price with you before any treatment begins.</p>
+              </details>
+              <details>
+                <summary>Can I ask for a particular look?<span /></summary>
+                <p>Bring a photo or tell us what you like. We’ll help shape it to your hair and your day-to-day.</p>
+              </details>
+              <details>
+                <summary>Do I need to book ahead?<span /></summary>
+                <p>Booking ahead is best for colour, treatments and occasion styling. A quick request helps us plan your visit.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <section id="booking" className="booking-section section-space">
+          <div className="container booking-grid">
+            <div className="booking-intro">
+              <p className="eyebrow eyebrow--gold"><span /> Book a visit</p>
+              <h2>Your chair<br /><em>is waiting.</em></h2>
+              <p>Tell us what you’re thinking, and we’ll help plan a time that works.</p>
+              <div className="booking-promise">
+                <span className="booking-promise__icon"><CalendarDays /></span>
+                <div><strong>One easy request</strong><span>Choose a service, day and time.</span></div>
+              </div>
+              <div className="booking-promise">
+                <span className="booking-promise__icon"><Check /></span>
+                <div><strong>Personal confirmation</strong><span>We’ll follow up to confirm your visit.</span></div>
+              </div>
+              <div className="mt-6 space-y-2 text-sm text-muted-foreground">
+                <p><strong className="text-foreground">Bhavesh Sen:</strong> <a href="tel:+919913860160" className="hover:underline">+91 99138 60160</a></p>
+                <p><strong className="text-foreground">For An Appointment:</strong> <a href="tel:+917711811818" className="hover:underline">+91 77118 11818</a></p>
+                <p><strong className="text-foreground">Instagram:</strong> <a href="https://www.instagram.com/iconic_salon_bardoli/" target="_blank" rel="noreferrer" className="hover:underline">@iconic_salon_bardoli</a></p>
+                <p><strong className="text-foreground">Email:</strong> <a href="mailto:iconicsalon23@gmail.com" className="hover:underline">iconicsalon23@gmail.com</a></p>
+                <p><strong className="text-foreground">Address:</strong> 120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road, Bardoli - 394601</p>
+              </div>
+            </div>
+            <div className="booking-form-wrap">
+              <form className="booking-form" onSubmit={prepareBooking}>
+                <div className="booking-form__heading">
+                  <span>01 / APPOINTMENT REQUEST</span>
+                  <h3>Let’s get you in the chair.</h3>
+                </div>
+                <div className="form-field">
+                  <Label htmlFor="guest-name">Your name</Label>
+                  <Input id="guest-name" name="guestName" placeholder="Name" autoComplete="name" required />
+                </div>
+                <div className="form-field">
+                  <Label htmlFor="service-choice">Service</Label>
+                  <Select value={selectedService} onValueChange={setSelectedService}>
+                    <SelectTrigger id="service-choice" className="booking-select">
+                      <SelectValue placeholder="Choose a service" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {allServices.map((service) => (
+                        <SelectItem key={service.name} value={service.name}>{service.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="form-row">
+                  <div className="form-field">
+                    <Label htmlFor="preferred-date">Preferred date</Label>
+                    <Input id="preferred-date" name="preferredDate" type="date" required />
+                  </div>
+                  <div className="form-field">
+                    <Label htmlFor="preferred-time">Preferred time</Label>
+                    <Select name="preferredTime" defaultValue="Morning">
+                      <SelectTrigger id="preferred-time" className="booking-select">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Morning">Morning</SelectItem>
+                        <SelectItem value="Afternoon">Afternoon</SelectItem>
+                        <SelectItem value="Evening">Evening</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <Button type="submit" size="lg" className="booking-submit">
+                  Prepare my request <ArrowRight />
+                </Button>
+                {bookingRequest ? (
+                  <div className="booking-result" role="status">
+                    <p>Your message is ready to send:</p>
+                    <blockquote>{bookingRequest}</blockquote>
+                    <Button type="button" variant="outline" size="sm" onClick={copyBookingRequest}>
+                      <Copy /> {copied ? "Copied" : "Copy request"}
+                    </Button>
+                    {copyError ? <span className="copy-error">Copy was unavailable. Select the message above to copy it.</span> : null}
+                  </div>
+                ) : null}
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container site-footer__top">
+          <a className="brand-lockup brand-lockup--footer" href="#top" aria-label="Iconic Unisex Salon home">
+            <span className="brand-mark" aria-hidden="true"><Scissors size={19} /></span>
+            <span className="brand-name-wrap"><span className="brand-name">Iconic</span><span className="brand-subtitle">UNISEX SALON</span></span>
+          </a>
+          <p>Good hair. Good energy. Just you.</p>
+          <Button asChild variant="outline" size="sm" className="footer-top-link">
+            <a href="#top">Back to top <ArrowRight /></a>
+          </Button>
+        </div>
+        <div className="container site-footer__bottom">
+          <span>© {new Date().getFullYear()} Iconic Unisex Salon</span>
+          <span>Made with care, for every version of you.</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
