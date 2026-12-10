@@ -27,7 +27,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import colourAsset from "@/assets/iconic-salon-colour.webp";
-import iconicWordmark from "@/assets/iconic-wordmark.png";
 import interiorAsset from "@/assets/iconic-salon-interior.webp";
 import receptionAsset from "@/assets/iconic-salon-reception.webp";
 import stylistAsset from "@/assets/iconic-salon-stylist.webp";
@@ -334,7 +333,7 @@ function Index() {
         <div className="site-header__inner">
           <a className="brand-lockup" href="#top" aria-label="Iconic Unisex Salon home">
             <span className="flex flex-col items-start">
-              <img src={iconicWordmark} alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
+              <img src="/iconic-wordmark.png" alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
               <span className="brand-subtitle mt-0.5">UNISEX SALON</span>
             </span>
           </a>
@@ -882,7 +881,7 @@ function Index() {
         <div className="container site-footer__top">
           <a className="brand-lockup brand-lockup--footer" href="#top" aria-label="Iconic Unisex Salon home">
             <span className="flex flex-col items-start">
-              <img src={iconicWordmark} alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
+              <img src="/iconic-wordmark.png" alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
               <span className="brand-subtitle mt-0.5">UNISEX SALON</span>
             </span>
           </a>
