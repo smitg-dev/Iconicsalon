@@ -293,6 +293,7 @@ function Index() {
   const [bookingRequest, setBookingRequest] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const [mapView, setMapView] = useState<"m" | "k">("m");
   const selectedGroup = serviceGroups.find((group) => group.id === activeCategory);
   const allServices = serviceGroups
     .flatMap((group) => group.services)
@@ -308,6 +309,7 @@ function Index() {
     setBookingRequest(request);
     setCopied(false);
     setCopyError(false);
+    window.open(`https://wa.me/917711811818?text=${encodeURIComponent(request)}`, "_blank", "noopener,noreferrer");
   }
 
   async function copyBookingRequest() {
@@ -604,10 +606,103 @@ function Index() {
                 <p className="eyebrow"><span /> Reels from Iconic</p>
                 <h2>Small moments,<br /><em>big feelings.</em></h2>
               </div>
-              <p className="section-lede section-heading__aside">A pause in the day, shared in a few short scenes.</p>
+              <div className="section-heading__aside">
+                <p className="section-lede">A pause in the day, shared in a few short scenes.</p>
+                <a
+                  href="https://www.instagram.com/iconic_salon_bardoli/?hl=en"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 hover:opacity-80"
+                >
+                  <Instagram size={16} aria-hidden="true" /> Follow on Instagram
+                </a>
+              </div>
             </div>
             <div className="reels-grid">
               {reelItems.map((reel) => <AutoplayReel key={reel.number} reel={reel} />)}
+            </div>
+          </div>
+        </section>
+
+        <section id="styles" className="section-space">
+          <div className="container">
+            <div className="section-heading section-heading--row">
+              <div>
+                <p className="eyebrow"><span /> Trending looks</p>
+                <h2>Main-character<br /><em>hairstyles.</em></h2>
+              </div>
+              <p className="section-lede section-heading__aside">
+                Gen-Z approved cuts, effortless wolf layers, lived-in balayage, and sharp fades built for the feed and real life.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={colourAsset} alt="Glass hair caramel balayage with glossy waves" className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Gloss &amp; Dimension</p>
+                  <h3 className="mt-1 text-lg font-medium">Glass Hair &amp; Caramel Balayage</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">High-shine, lived-in caramel ribbons with zero harsh roots and effortless bounce.</p>
+                </div>
+              </article>
+              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={stylistAsset} alt="Wolf cut and curtain bangs layered haircut" className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Viral Cut</p>
+                  <h3 className="mt-1 text-lg font-medium">Wolf Cut &amp; Curtain Bangs</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">Choppy crown volume, wispy face-framing layers, and an airy 90s blowout finish.</p>
+                </div>
+              </article>
+              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img src={galleryFourAsset} alt="Textured taper fade and modern mullet" className="h-full w-full object-cover" loading="lazy" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Streetwear Grooming</p>
+                  <h3 className="mt-1 text-lg font-medium">Textured Taper &amp; Modern Mullet</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">Clean skin/mid fades, textured crop tops, and sharp line-ups tailored to your vibe.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="reviews" className="section-space bg-muted/30">
+          <div className="container">
+            <div className="section-heading section-heading--row">
+              <div>
+                <p className="eyebrow"><span /> Google reviews</p>
+                <h2>Loved by Bardoli,<br /><em>4.9 ★ on Google.</em></h2>
+              </div>
+              <p className="section-lede section-heading__aside">
+                Real words from guests who visit us for haircuts, colour, spa rituals and grooming.
+              </p>
+            </div>
+            <div className="reviews-carousel">
+              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
+                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  “Best unisex salon in Bardoli. They actually listen to what you want and suggest what suits your hair. Super clean and calm atmosphere.”
+                </p>
+                <p className="mt-4 text-sm font-semibold">Priya Patel · Google Review</p>
+              </article>
+              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
+                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  “Got my haircut and hair spa done here. Bhavesh and the team are very professional and transparent with pricing. Highly recommended!”
+                </p>
+                <p className="mt-4 text-sm font-semibold">Rohan Desai · Google Review</p>
+              </article>
+              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
+                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  “Amazing balayage and pedicure experience. The color bar and lounge feel so relaxing—definitely my go-to salon in Patel Nagar.”
+                </p>
+                <p className="mt-4 text-sm font-semibold">Neha Shah · Google Review</p>
+              </article>
             </div>
           </div>
         </section>
@@ -674,9 +769,45 @@ function Index() {
               <div className="mt-6 space-y-2 text-sm text-muted-foreground">
                 <p><strong className="text-foreground">Bhavesh Sen:</strong> <a href="tel:+919913860160" className="hover:underline">+91 99138 60160</a></p>
                 <p><strong className="text-foreground">For An Appointment:</strong> <a href="tel:+917711811818" className="hover:underline">+91 77118 11818</a></p>
-                <p><strong className="text-foreground">Instagram:</strong> <a href="https://www.instagram.com/iconic_salon_bardoli/" target="_blank" rel="noreferrer" className="hover:underline">@iconic_salon_bardoli</a></p>
+                <p><strong className="text-foreground">Hours:</strong> Open daily · Closes 9 PM</p>
+                <p><strong className="text-foreground">Instagram:</strong> <a href="https://www.instagram.com/iconic_salon_bardoli/?hl=en" target="_blank" rel="noreferrer" className="hover:underline">@iconic_salon_bardoli</a></p>
                 <p><strong className="text-foreground">Email:</strong> <a href="mailto:iconicsalon23@gmail.com" className="hover:underline">iconicsalon23@gmail.com</a></p>
-                <p><strong className="text-foreground">Address:</strong> 120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road, Bardoli - 394601</p>
+                <p><strong className="text-foreground">Address:</strong> 120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road (44G9+CR7, Patel Nagar), Bardoli, Gujarat 394601</p>
+              </div>
+              <div className="mt-5 overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
+                <div className="flex items-center justify-between border-b border-border/60 px-3 py-2 text-xs">
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setMapView("m")}
+                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${mapView === "m" ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}
+                    >
+                      Map view
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMapView("k")}
+                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${mapView === "k" ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}
+                    >
+                      Satellite view
+                    </button>
+                  </div>
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=Iconic+Unisex+Salon+44G9%2BCR7+Patel+Nagar+Bardoli+Gujarat+394601"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-medium underline underline-offset-4 hover:opacity-80"
+                  >
+                    Directions <ArrowRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+                <iframe
+                  title="Iconic Unisex Salon location map"
+                  src={`https://maps.google.com/maps?q=Iconic+Unisex+Salon+Bardoli+Gujarat+394601&t=${mapView}&z=16&ie=UTF8&iwloc=&output=embed`}
+                  className="h-52 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
               </div>
             </div>
             <div className="booking-form-wrap">
@@ -756,6 +887,17 @@ function Index() {
           <span>Made with care, for every version of you.</span>
         </div>
       </footer>
+      <a
+        href="https://wa.me/917711811818?text=Hi%20Iconic%20Unisex%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment."
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#20bd5a] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" className="h-7 w-7 fill-current" aria-hidden="true">
+          <path d="M16.004 2.667C8.652 2.667 2.667 8.652 2.667 16.004c0 2.356.617 4.656 1.79 6.683L2.55 29.333l6.817-1.787a13.27 13.27 0 0 0 6.637 1.787h.006c7.352 0 13.337-5.985 13.337-13.337 0-3.562-1.387-6.911-3.906-9.43a13.25 13.25 0 0 0-9.437-3.899Zm0 24.426h-.005a11.06 11.06 0 0 1-5.636-1.542l-.404-.24-4.045 1.06 1.08-3.944-.263-.418a11.028 11.028 0 0 1-1.693-5.887c0-6.11 4.971-11.081 11.084-11.081 2.959 0 5.74 1.153 7.832 3.247a11.005 11.005 0 0 1 3.24 7.839c0 6.112-4.971 11.084-11.19 11.084Zm6.08-8.303c-.333-.167-1.97-.972-2.275-1.083-.305-.111-.527-.167-.75.167-.222.333-.86 1.083-1.055 1.305-.194.222-.389.25-.722.083-.333-.167-1.406-.518-2.679-1.653-.99-.883-1.659-1.974-1.853-2.307-.194-.333-.021-.513.146-.679.15-.15.333-.389.5-.583.167-.194.222-.333.333-.555.111-.222.056-.417-.028-.583-.083-.167-.75-1.805-1.027-2.472-.27-.65-.545-.562-.75-.572l-.639-.011c-.222 0-.583.083-.889.417-.305.333-1.166 1.139-1.166 2.777 0 1.639 1.194 3.222 1.361 3.444.167.222 2.35 3.588 5.693 5.031.795.343 1.416.548 1.9.701.798.254 1.525.218 2.099.132.64-.096 1.97-.805 2.248-1.583.278-.778.278-1.444.194-1.583-.083-.139-.305-.222-.639-.389Z" />
+        </svg>
+      </a>
     </div>
   );
 }

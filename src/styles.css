@@ -1336,8 +1336,15 @@ html {
 }
 
 .footer-top-link {
-  border-color: color-mix(in oklab, var(--paper) 34%, transparent);
-  color: var(--paper);
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--wine-deep);
+}
+
+.footer-top-link:hover {
+  background: var(--gold);
+  color: var(--wine-deep);
+  opacity: 0.9;
 }
 
 .site-footer__bottom {
@@ -1395,6 +1402,25 @@ html {
 }
 
 @media (max-width: 760px) {
+  .reels-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    padding-bottom: 0.6rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .reels-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reel-tile {
+    max-width: none;
+    margin-inline: 0;
+  }
+
   .container,
   .site-header__inner {
     width: min(100% - 2rem, 76rem);
@@ -1547,10 +1573,6 @@ html {
 }
 
 @media (max-width: 480px) {
-  .reels-grid {
-    grid-auto-columns: minmax(0, 13.5rem);
-  }
-
   .reel-caption h3 {
     font-size: 1.08rem;
   }
@@ -1726,5 +1748,106 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gallery-tile,
+.service-row,
+.style-card,
+.review-card {
+  transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease, border-color 340ms ease;
+}
+
+.gallery-tile:hover,
+.style-card:hover,
+.review-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in oklab, var(--gold) 55%, transparent);
+  box-shadow: 0 18px 38px -18px color-mix(in oklab, var(--wine-deep) 30%, transparent);
+}
+
+.style-card img {
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.style-card:hover img {
+  transform: scale(1.04);
+}
+
+
+.reviews-carousel {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(19rem, 1fr);
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.reviews-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-carousel .review-card {
+  scroll-snap-align: start;
+}
+
+@media (max-width: 760px) {
+  .reviews-carousel {
+    grid-auto-columns: 82%;
+  }
+}
+
+
+.salon-hero__content .eyebrow {
+  animation: fadeUpSoft 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.salon-hero__content h1 {
+  animation: fadeUpSoft 700ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.salon-hero__lede {
+  animation: fadeUpSoft 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.salon-hero__actions {
+  animation: fadeUpSoft 700ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.hero-notes {
+  animation: fadeUpSoft 700ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+}
+
+.section-heading h2,
+.section-heading .eyebrow,
+.section-heading .section-lede {
+  animation: fadeUpSoft 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .salon-hero__content .eyebrow,
+  .salon-hero__content h1,
+  .salon-hero__lede,
+  .salon-hero__actions,
+  .hero-notes,
+  .section-heading h2,
+  .section-heading .eyebrow,
+  .section-heading .section-lede {
+    animation: none;
   }
 }
