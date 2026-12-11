@@ -4,13 +4,18 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
+  Clock,
   Copy,
+  Feather,
+  Flower2,
   Instagram,
+  Mail,
+  MapPin,
   Menu,
   Pause,
+  Phone,
   Play,
   Scissors,
-  Sparkles,
   Volume2,
   VolumeX,
   X,
@@ -33,6 +38,7 @@ import stylistAsset from "@/assets/iconic-salon-stylist.webp";
 import aboutLilyTl from "@/assets/about-lily-tl.png";
 import aboutLilyBr from "@/assets/about-lily-br.png";
 import serviceFlatlayAsset from "@/assets/service-flatlay.jpg";
+import reviewsLilyAsset from "@/assets/reviews-lily.png";
 import reelFourAsset from "@/assets/iconic-reel-owner-04.mp4";
 import reelFiveAsset from "@/assets/iconic-reel-owner-05.mp4";
 import reelSixAsset from "@/assets/iconic-reel-owner-06.mp4";
@@ -46,7 +52,7 @@ import galleryFiveAsset from "@/assets/iconic-gallery-05.jpg";
 import gallerySixAsset from "@/assets/iconic-gallery-06.jpg";
 import gallerySevenAsset from "@/assets/iconic-gallery-07.jpg";
 import lilyEngravingAsset from "@/assets/lily-engraving.png";
-import roseEngravingAsset from "@/assets/rose-engraving.jpg";
+import roseEngravingAsset from "@/assets/rose-engraving.png";
 
 type ServiceCategory = "hair" | "colour" | "spa" | "skin" | "wax" | "hands" | "bridal";
 
@@ -326,7 +332,7 @@ function Index() {
   const [bookingRequest, setBookingRequest] = useState("");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
-  const [mapView, setMapView] = useState<"m" | "k">("m");
+  const [mapView, setMapView] = useState<"m" | "k">("k");
   const selectedGroup = serviceGroups.find((group) => group.id === activeCategory);
 
   const serviceCarouselImages: Record<ServiceCategory, { src: string; alt: string }> = {
@@ -434,8 +440,8 @@ function Index() {
         </nav>
       </header>
 
-      <main>
-        <section className="salon-hero" aria-labelledby="hero-title">
+      <main className="salon-pages">
+        <section className="salon-hero salon-panel" aria-labelledby="hero-title">
           <img className="salon-hero__image" src={interiorAsset} alt="Warm, arched mirrors and styling chairs inside a modern salon" />
           <div className="salon-hero__content container">
             <p className="eyebrow eyebrow--gold"><span /> A little more you</p>
@@ -453,7 +459,7 @@ function Index() {
             </div>
             <div className="hero-notes" aria-label="Salon services">
               <span><Scissors size={16} /> Cuts & styling</span>
-              <span><Sparkles size={16} /> Colour & care</span>
+              <span><Flower2 size={16} /> Colour & care</span>
               <span><Check size={16} /> Unisex, always</span>
             </div>
           </div>
@@ -470,7 +476,7 @@ function Index() {
           </div>
         </div>
 
-        <section id="about" className="about-section section-space">
+        <section id="about" className="about-section section-space salon-panel">
           <img
             src={aboutLilyTl}
             alt=""
@@ -506,7 +512,7 @@ function Index() {
                 <img src={stylistAsset} alt="A stylist carefully shaping a client's hair" loading="lazy" />
               </figure>
               <div className="about-mosaic__seal" aria-label="A space made for you">
-                <span>Made for</span><strong>you</strong><Sparkles size={17} />
+                <span>Made for</span><strong>you</strong><Flower2 size={15} />
               </div>
               <img
                 src={aboutLilyBr}
@@ -519,7 +525,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="services" className="services-section section-space">
+        <section id="services" className="services-section section-space salon-panel salon-panel--long">
           <img
             src={aboutLilyTl}
             alt=""
@@ -677,7 +683,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="approach" className="approach-section section-space">
+        <section id="approach" className="approach-section section-space salon-panel salon-panel--long">
           <div className="container approach-grid">
             <div className="approach-heading">
               <p className="eyebrow eyebrow--gold"><span /> The Iconic feeling</p>
@@ -688,7 +694,7 @@ function Index() {
               <article>
                 <span className="approach-number">01</span>
                 <div><h3>We listen before we style.</h3><p>Your routine, your references, your real life — it all matters.</p></div>
-                <Sparkles aria-hidden="true" />
+                <Feather aria-hidden="true" />
               </article>
               <article>
                 <span className="approach-number">02</span>
@@ -704,7 +710,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="gallery" className="gallery-section section-space">
+        <section id="gallery" className="gallery-section section-space salon-panel salon-panel--long">
           <div className="container">
             <div className="section-heading section-heading--row">
               <div>
@@ -758,7 +764,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="reels" className="reels-section section-space">
+        <section id="reels" className="reels-section section-space salon-panel salon-panel--long">
           <div className="container">
             <div className="section-heading section-heading--row">
               <div>
@@ -783,7 +789,7 @@ function Index() {
           </div>
         </section>
 
-        <section id="styles" className="section-space">
+        <section id="styles" className="section-space salon-panel salon-panel--long">
           <div className="container">
             <div className="section-heading section-heading--row">
               <div>
@@ -880,24 +886,26 @@ function Index() {
           </div>
         </section>
 
-        <section id="reviews" className="section-space reviews-editorial">
-          <img
-            src={roseEngravingAsset}
-            alt=""
-            aria-hidden="true"
-            className="reviews-editorial__flower"
-          />
+        <section id="reviews" className="section-space reviews-editorial salon-panel">
           <div className="container relative z-10">
             <div className="reviews-editorial__grid">
               <div className="reviews-editorial__summary">
-                <p className="eyebrow"><span /> Google reviews</p>
-                <h2 className="reviews-editorial__title">
-                  Loved by<br />Bardoli.
-                </h2>
-                <div className="reviews-editorial__score" aria-label="4.9 out of 5 stars on Google">
-                  <span className="reviews-editorial__number">4.9</span>
-                  <span className="reviews-editorial__stars" aria-hidden="true">★★★★★</span>
-                  <span className="reviews-editorial__caption">on Google</span>
+                <img
+                  src={reviewsLilyAsset}
+                  alt=""
+                  aria-hidden="true"
+                  className="reviews-editorial__flower"
+                />
+                <div className="reviews-editorial__summary-copy">
+                  <p className="eyebrow"><span /> Google reviews</p>
+                  <h2 className="reviews-editorial__title">
+                    Loved by<br />Bardoli.
+                  </h2>
+                  <div className="reviews-editorial__score" aria-label="4.9 out of 5 stars on Google">
+                    <span className="reviews-editorial__number">4.9</span>
+                    <span className="reviews-editorial__stars" aria-hidden="true">★★★★★</span>
+                    <span className="reviews-editorial__caption">on Google</span>
+                  </div>
                 </div>
               </div>
 
@@ -943,7 +951,7 @@ function Index() {
                       >
                         <span className="reviews-editorial__mark" aria-hidden="true">“</span>
                         <p className="reviews-editorial__featured-text">
-                          {review.quote}”
+                          {review.quote}<span className="serif-quote">”</span>
                         </p>
                         <p className="reviews-editorial__meta">
                           <span className="reviews-editorial__meta-stars" aria-label="5 out of 5 stars">★★★★★</span>
@@ -958,17 +966,17 @@ function Index() {
           </div>
         </section>
 
-        <section className="quote-section">
+        <section className="quote-section salon-panel">
           <div className="container quote-section__inner">
             <p className="eyebrow eyebrow--gold"><span /> A good visit begins here</p>
-            <blockquote>“The right look doesn’t change who you are.<br /><em>It lets you show up as more of it.”</em></blockquote>
+            <blockquote><span className="serif-quote">“</span>The right look doesn’t change who you are.<br /><em>It lets you show up as more of it.<span className="serif-quote">”</span></em></blockquote>
             <Button asChild variant="outline" size="lg" className="quote-button">
               <a href="#booking">Let’s find your look <ArrowRight /></a>
             </Button>
           </div>
         </section>
 
-        <section id="faq" className="faq-section section-space">
+        <section id="faq" className="faq-section section-space salon-panel salon-panel--long">
           <div className="container faq-grid">
             <div className="faq-heading">
               <p className="eyebrow"><span /> Good to know</p>
@@ -1003,7 +1011,74 @@ function Index() {
           </div>
         </section>
 
-        <section id="booking" className="booking-section section-space">
+        <section id="visit" className="visit-section section-space salon-panel">
+          <div className="container visit-grid">
+            <div className="visit-info">
+              <div className="visit-brand">
+                <span>ICONIC SALON</span>
+                <div className="visit-brand__sub">
+                  <span />
+                  <strong>BARDOLI</strong>
+                  <span />
+                </div>
+              </div>
+              <h2>Visit the<br />salon.</h2>
+              <div className="visit-details">
+                <div className="visit-detail-row">
+                  <span className="visit-detail-row__label">Address</span>
+                  <span className="visit-detail-row__value">
+                    120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road, Patel Nagar, Bardoli, Gujarat 394601
+                  </span>
+                </div>
+                <div className="visit-detail-row">
+                  <span className="visit-detail-row__label">Hours</span>
+                  <span className="visit-detail-row__value">Open daily · Closes 9 PM</span>
+                </div>
+                <div className="visit-detail-row">
+                  <span className="visit-detail-row__label">Call</span>
+                  <a href="tel:+919913860160" className="visit-detail-row__value">+91 99138 60160</a>
+                </div>
+              </div>
+              <Button asChild size="lg" className="visit-directions-btn">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Iconic+Unisex+Salon+44G9%2BCR7+Patel+Nagar+Bardoli+Gujarat+394601"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get directions <ArrowRight style={{ transform: "rotate(-45deg)" }} />
+                </a>
+              </Button>
+            </div>
+
+            <div className="visit-map-wrap">
+              <div className="visit-map-toggle" role="group" aria-label="Map view mode">
+                <button
+                  type="button"
+                  onClick={() => setMapView("k")}
+                  className={mapView === "k" ? "is-active" : ""}
+                >
+                  Satellite
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMapView("m")}
+                  className={mapView === "m" ? "is-active" : ""}
+                >
+                  Map
+                </button>
+              </div>
+              <iframe
+                title="Iconic Unisex Salon location map"
+                src={`https://maps.google.com/maps?q=Iconic+Unisex+Salon+Bardoli+Gujarat+394601&t=${mapView}&z=16&ie=UTF8&iwloc=&output=embed`}
+                className="visit-map-frame"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section id="booking" className="booking-section section-space salon-panel salon-panel--long">
           <div className="container booking-grid">
             <div className="booking-intro">
               <p className="eyebrow eyebrow--gold"><span /> Book a visit</p>
@@ -1017,54 +1092,52 @@ function Index() {
                 <span className="booking-promise__icon"><Check /></span>
                 <div><strong>Personal confirmation</strong><span>We’ll follow up to confirm your visit.</span></div>
               </div>
-              <div className="mt-6 space-y-2 text-sm text-muted-foreground">
-                <p><strong className="text-foreground">Bhavesh Sen:</strong> <a href="tel:+919913860160" className="hover:underline">+91 99138 60160</a></p>
-                <p><strong className="text-foreground">For An Appointment:</strong> <a href="tel:+917711811818" className="hover:underline">+91 77118 11818</a></p>
-                <p><strong className="text-foreground">Hours:</strong> Open daily · Closes 9 PM</p>
-                <p><strong className="text-foreground">Instagram:</strong> <a href="https://www.instagram.com/iconic_salon_bardoli/?hl=en" target="_blank" rel="noreferrer" className="hover:underline">@iconic_salon_bardoli</a></p>
-                <p><strong className="text-foreground">Email:</strong> <a href="mailto:iconicsalon23@gmail.com" className="hover:underline">iconicsalon23@gmail.com</a></p>
-                <p><strong className="text-foreground">Address:</strong> 120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road (44G9+CR7, Patel Nagar), Bardoli, Gujarat 394601</p>
-              </div>
-              <div className="mt-5 overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
-                <div className="flex items-center justify-between border-b border-border/60 px-3 py-2 text-xs">
-                  <div className="flex gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setMapView("m")}
-                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${mapView === "m" ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}
-                    >
-                      Map view
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setMapView("k")}
-                      className={`rounded-md px-2.5 py-1 font-medium transition-colors ${mapView === "k" ? "bg-primary text-primary-foreground" : "hover:bg-accent"}`}
-                    >
-                      Satellite view
-                    </button>
+              <div className="booking-contact-list">
+                <div className="booking-contact-row">
+                  <Phone size={15} className="booking-contact-row__icon" aria-hidden="true" />
+                  <span className="booking-contact-row__label">Phone</span>
+                  <div className="booking-contact-row__value">
+                    <a href="tel:+919913860160">+91 99138 60160</a>
+                    <a href="tel:+917711811818">+91 77118 11818</a>
                   </div>
+                </div>
+                <div className="booking-contact-row">
+                  <Clock size={15} className="booking-contact-row__icon" aria-hidden="true" />
+                  <span className="booking-contact-row__label">Hours</span>
+                  <span className="booking-contact-row__value">Open daily · Closes 9 PM</span>
+                </div>
+                <div className="booking-contact-row">
+                  <Instagram size={15} className="booking-contact-row__icon" aria-hidden="true" />
+                  <span className="booking-contact-row__label">Instagram</span>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Iconic+Unisex+Salon+44G9%2BCR7+Patel+Nagar+Bardoli+Gujarat+394601"
+                    href="https://www.instagram.com/iconic_salon_bardoli/?hl=en"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-medium underline underline-offset-4 hover:opacity-80"
+                    className="booking-contact-row__value"
                   >
-                    Directions <ArrowRight size={13} aria-hidden="true" />
+                    @iconic_salon_bardoli
                   </a>
                 </div>
-                <iframe
-                  title="Iconic Unisex Salon location map"
-                  src={`https://maps.google.com/maps?q=Iconic+Unisex+Salon+Bardoli+Gujarat+394601&t=${mapView}&z=16&ie=UTF8&iwloc=&output=embed`}
-                  className="h-52 w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <div className="booking-contact-row">
+                  <Mail size={15} className="booking-contact-row__icon" aria-hidden="true" />
+                  <span className="booking-contact-row__label">Email</span>
+                  <a href="mailto:iconicsalon23@gmail.com" className="booking-contact-row__value">
+                    iconicsalon23@gmail.com
+                  </a>
+                </div>
+                <div className="booking-contact-row">
+                  <MapPin size={15} className="booking-contact-row__icon" aria-hidden="true" />
+                  <span className="booking-contact-row__label">Address</span>
+                  <span className="booking-contact-row__value">
+                    120/09, 119/10, Lotus Complex, Shivaji Chowk, Dhamdod Road (44G9+CR7, Patel Nagar), Bardoli, Gujarat 394601
+                  </span>
+                </div>
               </div>
             </div>
             <div className="booking-form-wrap">
               <form className="booking-form" onSubmit={prepareBooking}>
                 <div className="booking-form__heading">
-                  <span>01 / APPOINTMENT REQUEST</span>
+                  <span className="booking-form__eyebrow">APPOINTMENT REQUEST <span /></span>
                   <h3>Let’s get you in the chair.</h3>
                 </div>
                 <div className="form-field">
