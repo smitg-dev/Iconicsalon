@@ -53,6 +53,7 @@ import gallerySixAsset from "@/assets/iconic-gallery-06.jpg";
 import gallerySevenAsset from "@/assets/iconic-gallery-07.jpg";
 import lilyEngravingAsset from "@/assets/lily-engraving.png";
 import roseEngravingAsset from "@/assets/rose-engraving.png";
+import { WalkingCrowd } from "@/components/WalkingCrowd";
 
 type ServiceCategory = "hair" | "colour" | "spa" | "skin" | "wax" | "hands" | "bridal";
 
@@ -302,6 +303,14 @@ function Index() {
   const [serviceSlideIndex, setServiceSlideIndex] = useState(0);
   const [isServiceCarouselPaused, setIsServiceCarouselPaused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
@@ -388,7 +397,7 @@ function Index() {
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
-      <header className="site-header">
+      <header className={`site-header ${isScrolled ? "is-scrolled" : ""}`}>
         <div className="site-header__inner">
           <div className="flex items-center gap-5">
             <a className="brand-lockup" href="#top" aria-label="Iconic Unisex Salon home">
@@ -1008,6 +1017,15 @@ function Index() {
                 <p>Booking ahead is best for colour, treatments and occasion styling. A quick request helps us plan your visit.</p>
               </details>
             </div>
+          </div>
+        </section>
+
+        <section className="bardoli-styles-section" aria-label="Bardoli styles with us">
+          <div className="container">
+            <h2 className="bardoli-styles__title">BARDOLI STYLES WITH US.</h2>
+          </div>
+          <div className="walking-crowd-section" aria-hidden="true">
+            <WalkingCrowd />
           </div>
         </section>
 
