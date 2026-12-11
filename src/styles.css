@@ -251,13 +251,47 @@ html {
   letter-spacing: 0.14em;
 }
 
+.brand-divider {
+  width: 1px;
+  height: 2.25rem;
+  background: color-mix(in oklab, var(--gold) 72%, transparent);
+}
+
 .desktop-nav {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 2.6rem);
 }
 
-.desktop-nav a,
+.desktop-nav a {
+  position: relative;
+  padding-block: 0.35rem;
+  color: var(--foreground);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.desktop-nav a::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desktop-nav a.is-active::after,
+.desktop-nav a:hover::after {
+  transform: scaleX(1);
+}
+
 .mobile-nav a {
   color: var(--foreground);
   font-size: 0.88rem;
@@ -277,9 +311,12 @@ html {
 }
 
 .header-book-button {
-  border-radius: 0.35rem;
+  border-radius: 9999px;
+  padding-inline: 1.35rem;
   background: var(--wine);
   color: var(--primary-foreground);
+  font-family: var(--font-display);
+  font-weight: 500;
 }
 
 .mobile-menu-toggle,
@@ -487,7 +524,9 @@ html {
 }
 
 .about-section {
-  background: var(--background);
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--wine) 6%, var(--paper));
 }
 
 .about-grid {
@@ -504,6 +543,10 @@ html {
 .booking-intro h2 {
   color: var(--ink);
   font-size: 4.75rem;
+}
+
+.about-copy h2 em {
+  font-style: italic;
 }
 
 .about-copy h2 em,
@@ -678,6 +721,40 @@ html {
   margin: 0 0 0.4rem;
 }
 
+.services-section {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--wine) 6%, var(--paper));
+}
+
+.services-flower {
+  position: absolute;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.about-mosaic__flower,
+.service-photo__flower {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1.25rem;
+  z-index: 4;
+  width: clamp(5.5rem, 9vw, 8rem);
+  pointer-events: none;
+}
+
+.services-flower--top {
+  top: 0;
+  left: -0.5rem;
+  width: clamp(9rem, 16vw, 13.5rem);
+}
+
+.services-flower--bottom {
+  right: -0.5rem;
+  bottom: -0.5rem;
+  width: clamp(11rem, 19vw, 16rem);
+}
+
 .service-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -722,13 +799,24 @@ html {
   line-height: 1.7;
 }
 
+.service-list {
+  padding: 0.35rem 1.75rem;
+  background: color-mix(in oklab, var(--paper) 94%, white);
+  border: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  box-shadow: 0 20px 44px -28px color-mix(in oklab, var(--wine-deep) 20%, transparent);
+}
+
 .service-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 0;
+  padding: 1.05rem 0;
   border-bottom: 1px solid color-mix(in oklab, var(--wine) 18%, transparent);
+}
+
+.service-row:last-child {
+  border-bottom: none;
 }
 
 .service-row__main h3 {
@@ -747,15 +835,20 @@ html {
 }
 
 .service-row__action {
-  display: grid;
-  min-width: 7.4rem;
-  justify-items: end;
-  gap: 0.18rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+  min-width: 9.5rem;
 }
 
 .service-row__action strong {
+  padding-left: 0.9rem;
+  border-left: 1px solid color-mix(in oklab, var(--wine) 25%, transparent);
   color: var(--wine);
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -1672,7 +1765,41 @@ html {
     font-size: 1.4rem;
   }
 
-  .service-tabs {
+  .services-section {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--wine) 6%, var(--paper));
+}
+
+.services-flower {
+  position: absolute;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.about-mosaic__flower,
+.service-photo__flower {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1.25rem;
+  z-index: 4;
+  width: clamp(5.5rem, 9vw, 8rem);
+  pointer-events: none;
+}
+
+.services-flower--top {
+  top: 0;
+  left: -0.5rem;
+  width: clamp(9rem, 16vw, 13.5rem);
+}
+
+.services-flower--bottom {
+  right: -0.5rem;
+  bottom: -0.5rem;
+  width: clamp(11rem, 19vw, 16rem);
+}
+
+.service-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     margin-right: -1rem;
@@ -1808,28 +1935,218 @@ html {
 }
 
 
+.styles-carousel,
 .reviews-carousel {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(19rem, 1fr);
+  overflow: hidden;
+  padding-block: 0.5rem;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+
+.styles-track,
+.reviews-track {
+  display: flex;
   gap: 1.25rem;
-  overflow-x: auto;
-  padding-bottom: 0.5rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  width: max-content;
+  animation: reviewsMarquee 26s linear infinite;
 }
 
-.reviews-carousel::-webkit-scrollbar {
-  display: none;
+.styles-track {
+  animation-duration: 38s;
 }
 
-.reviews-carousel .review-card {
-  scroll-snap-align: start;
+.reviews-track {
+  animation-direction: reverse;
+}
+
+.styles-carousel:hover .styles-track,
+.reviews-carousel:hover .reviews-track {
+  animation-play-state: paused;
+}
+
+.styles-track .style-card,
+.reviews-track .review-card {
+  flex: 0 0 clamp(18rem, 30vw, 24rem);
+}
+
+@keyframes reviewsMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .styles-track,
+  .reviews-track {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {
-  .reviews-carousel {
-    grid-auto-columns: 82%;
+  .styles-track .style-card,
+  .reviews-track .review-card {
+    flex-basis: 80vw;
+  }
+}
+
+.reviews-editorial {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--wine) 6%, var(--paper));
+}
+
+.reviews-editorial__flower {
+  position: absolute;
+  bottom: -0.5rem;
+  left: -0.5rem;
+  width: clamp(12rem, 20vw, 17rem);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.reviews-editorial__grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.55fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.reviews-editorial__title {
+  margin-top: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4.8vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.reviews-editorial__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+}
+
+.reviews-editorial__number {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(4.2rem, 7vw, 5.6rem);
+  line-height: 0.9;
+  color: var(--wine);
+}
+
+.reviews-editorial__stars {
+  margin-top: 0.75rem;
+  color: #d99b1e;
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+}
+
+.reviews-editorial__caption {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  color: var(--foreground);
+}
+
+.reviews-editorial__marquee {
+  height: 29rem;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
+}
+
+.reviews-editorial__track {
+  display: grid;
+  gap: 1.5rem;
+  animation: reviewsVerticalMarquee 28s linear infinite;
+}
+
+.reviews-editorial__marquee:hover .reviews-editorial__track {
+  animation-play-state: paused;
+}
+
+@keyframes reviewsVerticalMarquee {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews-editorial__track {
+    animation: none;
+  }
+}
+
+.reviews-editorial__featured {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  background: color-mix(in oklab, var(--paper) 92%, white);
+  border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  box-shadow: 0 20px 44px -28px color-mix(in oklab, var(--wine-deep) 24%, transparent);
+}
+
+.reviews-editorial__mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  line-height: 0.65;
+  color: var(--wine);
+  margin-bottom: 0.75rem;
+}
+
+.reviews-editorial__featured-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2.1vw, 1.65rem);
+  line-height: 1.42;
+  color: var(--foreground);
+}
+
+.reviews-editorial__divider {
+  height: 1px;
+  background: color-mix(in oklab, var(--wine) 22%, transparent);
+}
+
+.reviews-editorial__secondary-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.reviews-editorial__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.reviews-editorial__meta-stars {
+  color: #d99b1e;
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+}
+
+.reviews-editorial__meta-sep {
+  color: var(--muted-foreground);
+}
+
+.reviews-editorial__meta-author {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--foreground);
+}
+
+@media (max-width: 860px) {
+  .reviews-editorial__grid {
+    grid-template-columns: 1fr;
   }
 }
 

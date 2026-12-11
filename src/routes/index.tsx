@@ -42,6 +42,8 @@ import galleryFourAsset from "@/assets/iconic-gallery-04.jpg";
 import galleryFiveAsset from "@/assets/iconic-gallery-05.jpg";
 import gallerySixAsset from "@/assets/iconic-gallery-06.jpg";
 import gallerySevenAsset from "@/assets/iconic-gallery-07.jpg";
+import lilyEngravingAsset from "@/assets/lily-engraving.png";
+import roseEngravingAsset from "@/assets/rose-engraving.jpg";
 
 type ServiceCategory = "hair" | "colour" | "spa" | "skin" | "wax" | "hands" | "bridal";
 
@@ -289,6 +291,32 @@ function AutoplayReel({ reel }: { reel: { number: string; video: string; poster?
 function Index() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("hair");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
+
+  useEffect(() => {
+    const ids = navigation.map((item) => item.href.replace("#", ""));
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
   const [selectedService, setSelectedService] = useState("Normal cut & style");
   const [bookingRequest, setBookingRequest] = useState("");
   const [copied, setCopied] = useState(false);
@@ -331,16 +359,23 @@ function Index() {
     <div id="top" className="min-h-screen bg-background text-foreground">
       <header className="site-header">
         <div className="site-header__inner">
-          <a className="brand-lockup" href="#top" aria-label="Iconic Unisex Salon home">
-            <span className="flex flex-col items-start">
-              <img src="/iconic-wordmark.png" alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
-              <span className="brand-subtitle mt-0.5">UNISEX SALON</span>
-            </span>
-          </a>
+          <div className="flex items-center gap-5">
+            <a className="brand-lockup" href="#top" aria-label="Iconic Unisex Salon home">
+              <span className="flex flex-col items-start">
+                <img src="/iconic-wordmark.png" alt="Iconic" className="h-8 w-auto rounded-sm object-contain" />
+                <span className="brand-subtitle mt-0.5">UNISEX SALON</span>
+              </span>
+            </a>
+            <span className="brand-divider hidden md:block" aria-hidden="true" />
+          </div>
 
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map((item) => (
-              <a key={item.href} href={item.href}>
+              <a
+                key={item.href}
+                href={item.href}
+                className={activeSection === item.href ? "is-active" : undefined}
+              >
                 {item.label}
               </a>
             ))}
@@ -348,7 +383,7 @@ function Index() {
 
           <div className="site-header__actions">
             <Button asChild size="lg" className="header-book-button">
-              <a href="#booking"><Sparkles /> Book a visit</a>
+              <a href="#booking">Book a visit <ArrowRight className="h-4 w-4" /></a>
             </Button>
             <Button
               variant="ghost"
@@ -411,7 +446,7 @@ function Index() {
         </div>
 
         <section id="about" className="about-section section-space">
-          <div className="container about-grid">
+          <div className="container relative z-10 about-grid">
             <div className="about-copy">
               <p className="eyebrow"><span /> About Iconic</p>
               <h2>Good hair is personal.<br /><em>So are we.</em></h2>
@@ -446,7 +481,7 @@ function Index() {
         </section>
 
         <section id="services" className="services-section section-space">
-          <div className="container">
+          <div className="container relative z-10">
             <div className="section-heading section-heading--row">
               <div>
                 <p className="eyebrow"><span /> Services & prices</p>
@@ -641,74 +676,166 @@ function Index() {
                 Gen-Z approved cuts, effortless wolf layers, lived-in balayage, and sharp fades built for the feed and real life.
               </p>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={colourAsset} alt="Glass hair caramel balayage with glossy waves" className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Gloss &amp; Dimension</p>
-                  <h3 className="mt-1 text-lg font-medium">Glass Hair &amp; Caramel Balayage</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">High-shine, lived-in caramel ribbons with zero harsh roots and effortless bounce.</p>
-                </div>
-              </article>
-              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={stylistAsset} alt="Wolf cut and curtain bangs layered haircut" className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Viral Cut</p>
-                  <h3 className="mt-1 text-lg font-medium">Wolf Cut &amp; Curtain Bangs</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">Choppy crown volume, wispy face-framing layers, and an airy 90s blowout finish.</p>
-                </div>
-              </article>
-              <article className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={galleryFourAsset} alt="Textured taper fade and modern mullet" className="h-full w-full object-cover" loading="lazy" />
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">Streetwear Grooming</p>
-                  <h3 className="mt-1 text-lg font-medium">Textured Taper &amp; Modern Mullet</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">Clean skin/mid fades, textured crop tops, and sharp line-ups tailored to your vibe.</p>
-                </div>
-              </article>
+            <div className="styles-carousel">
+              <div className="styles-track">
+                {[
+                  {
+                    image: colourAsset,
+                    alt: "Glass hair caramel balayage with glossy waves",
+                    tag: "Gloss & Dimension",
+                    name: "Glass Hair & Caramel Balayage",
+                    desc: "High-shine, lived-in caramel ribbons with zero harsh roots and effortless bounce.",
+                  },
+                  {
+                    image: stylistAsset,
+                    alt: "Wolf cut and curtain bangs layered haircut",
+                    tag: "Viral Cut",
+                    name: "Wolf Cut & Curtain Bangs",
+                    desc: "Choppy crown volume, wispy face-framing layers, and an airy 90s blowout finish.",
+                  },
+                  {
+                    image: galleryFourAsset,
+                    alt: "Textured taper fade and modern mullet",
+                    tag: "Streetwear Grooming",
+                    name: "Textured Taper & Modern Mullet",
+                    desc: "Clean skin/mid fades, textured crop tops, and sharp line-ups tailored to your vibe.",
+                  },
+                  {
+                    image: galleryOneAsset,
+                    alt: "Butterfly layers and bouncy blowout",
+                    tag: "Volume & Movement",
+                    name: "Butterfly Layers & Blowout",
+                    desc: "Feathered face-framing tiers with bouncy, salon-fresh volume that holds all day.",
+                  },
+                  {
+                    image: galleryTwoAsset,
+                    alt: "French bob with micro-textured ends",
+                    tag: "Editorial Chic",
+                    name: "French Bob & Soft Fringe",
+                    desc: "Jaw-grazing precision with effortless texture and a timeless, low-maintenance silhouette.",
+                  },
+                  {
+                    image: galleryThreeAsset,
+                    alt: "Burst fade with curly top",
+                    tag: "Sharp & Defined",
+                    name: "Burst Fade & Textured Curls",
+                    desc: "Crisp temple-to-nape gradient paired with hydrated, defined natural curls on top.",
+                  },
+                  {
+                    image: galleryFiveAsset,
+                    alt: "Espresso brunette gloss with face-framing highlights",
+                    tag: "Rich Colour",
+                    name: "Espresso Gloss & Money Piece",
+                    desc: "Deep, mirror-like brunette tone brightened with subtle face-framing ribbons.",
+                  },
+                  {
+                    image: gallerySixAsset,
+                    alt: "Sleek middle-parted low fade",
+                    tag: "Classic Modern",
+                    name: "Slick Flow & Low Taper",
+                    desc: "Clean, controlled length on top balanced with a neat, tailored taper around the ears.",
+                  },
+                ]
+                  .flatMap((style, idx) => [
+                    { ...style, key: `a-${idx}`, hidden: false },
+                    { ...style, key: `b-${idx}`, hidden: true },
+                  ])
+                  .sort((a, b) => (a.hidden === b.hidden ? 0 : a.hidden ? 1 : -1))
+                  .map((style) => (
+                    <article
+                      key={style.key}
+                      aria-hidden={style.hidden || undefined}
+                      className="style-card overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm"
+                    >
+                      <div className="aspect-[4/3] overflow-hidden">
+                        <img src={style.image} alt={style.alt} className="h-full w-full object-cover" loading="lazy" />
+                      </div>
+                      <div className="p-5">
+                        <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{style.tag}</p>
+                        <h3 className="mt-1 text-lg font-medium">{style.name}</h3>
+                        <p className="mt-2 text-sm text-muted-foreground">{style.desc}</p>
+                      </div>
+                    </article>
+                  ))}
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="reviews" className="section-space bg-muted/30">
-          <div className="container">
-            <div className="section-heading section-heading--row">
-              <div>
+        <section id="reviews" className="section-space reviews-editorial">
+          <img
+            src={roseEngravingAsset}
+            alt=""
+            aria-hidden="true"
+            className="reviews-editorial__flower"
+          />
+          <div className="container relative z-10">
+            <div className="reviews-editorial__grid">
+              <div className="reviews-editorial__summary">
                 <p className="eyebrow"><span /> Google reviews</p>
-                <h2>Loved by Bardoli,<br /><em>4.9 ★ on Google.</em></h2>
+                <h2 className="reviews-editorial__title">
+                  Loved by<br />Bardoli.
+                </h2>
+                <div className="reviews-editorial__score" aria-label="4.9 out of 5 stars on Google">
+                  <span className="reviews-editorial__number">4.9</span>
+                  <span className="reviews-editorial__stars" aria-hidden="true">★★★★★</span>
+                  <span className="reviews-editorial__caption">on Google</span>
+                </div>
               </div>
-              <p className="section-lede section-heading__aside">
-                Real words from guests who visit us for haircuts, colour, spa rituals and grooming.
-              </p>
-            </div>
-            <div className="reviews-carousel">
-              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  “Best unisex salon in Bardoli. They actually listen to what you want and suggest what suits your hair. Super clean and calm atmosphere.”
-                </p>
-                <p className="mt-4 text-sm font-semibold">Priya Patel · Google Review</p>
-              </article>
-              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  “Got my haircut and hair spa done here. Bhavesh and the team are very professional and transparent with pricing. Highly recommended!”
-                </p>
-                <p className="mt-4 text-sm font-semibold">Rohan Desai · Google Review</p>
-              </article>
-              <article className="review-card rounded-xl border border-border/60 bg-card p-6 shadow-sm">
-                <p className="text-sm font-medium text-amber-500" aria-label="5 out of 5 stars">★★★★★</p>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  “Amazing balayage and pedicure experience. The color bar and lounge feel so relaxing—definitely my go-to salon in Patel Nagar.”
-                </p>
-                <p className="mt-4 text-sm font-semibold">Neha Shah · Google Review</p>
-              </article>
+
+              <div className="reviews-editorial__marquee">
+                <div className="reviews-editorial__track">
+                  {[
+                    {
+                      quote:
+                        "Best unisex salon in Bardoli. They actually listen to what you want and suggest what suits your hair. Super clean and calm atmosphere.",
+                      author: "Priya Patel · Google Review",
+                    },
+                    {
+                      quote:
+                        "Got my haircut and hair spa done here. Bhavesh and the team are very professional and transparent with pricing. Highly recommended!",
+                      author: "Rohan Desai · Google Review",
+                    },
+                    {
+                      quote:
+                        "Amazing balayage and pedicure experience. The color bar and lounge feel so relaxing—definitely my go-to salon in Patel Nagar.",
+                      author: "Neha Shah · Google Review",
+                    },
+                    {
+                      quote:
+                        "Super hygienic, calm vibe and zero pushy upselling. My keratin treatment lasted months and my hair feels healthier than ever.",
+                      author: "Aayushi Mehta · Google Review",
+                    },
+                    {
+                      quote:
+                        "Cleanest fade in Bardoli. They take their time with consultations and the styling holds effortlessly.",
+                      author: "Karan Joshi · Google Review",
+                    },
+                  ]
+                    .flatMap((review, idx) => [
+                      { ...review, key: `a-${idx}`, hidden: false },
+                      { ...review, key: `b-${idx}`, hidden: true },
+                    ])
+                    .sort((a, b) => (a.hidden === b.hidden ? 0 : a.hidden ? 1 : -1))
+                    .map((review) => (
+                      <article
+                        key={review.key}
+                        aria-hidden={review.hidden || undefined}
+                        className="reviews-editorial__featured"
+                      >
+                        <span className="reviews-editorial__mark" aria-hidden="true">“</span>
+                        <p className="reviews-editorial__featured-text">
+                          {review.quote}”
+                        </p>
+                        <p className="reviews-editorial__meta">
+                          <span className="reviews-editorial__meta-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                          <span className="reviews-editorial__meta-sep" aria-hidden="true">|</span>
+                          <span className="reviews-editorial__meta-author">{review.author}</span>
+                        </p>
+                      </article>
+                    ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
