@@ -876,6 +876,27 @@ html {
   background: var(--rose);
 }
 
+.about-mosaic__main {
+  border-radius: 1.5rem;
+  border: 2px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  overflow: hidden;
+  box-shadow: 0 12px 28px -16px color-mix(in oklab, var(--wine-deep) 24%, transparent);
+}
+
+.about-mosaic__inset {
+  border-radius: 9999px;
+  border: 3px double color-mix(in oklab, var(--gold) 65%, transparent);
+  overflow: hidden;
+  box-shadow: 0 16px 34px -14px color-mix(in oklab, var(--wine-deep) 30%, transparent);
+}
+
+.service-photo {
+  border-radius: 9999px 9999px 1.5rem 1.5rem;
+  border: 2px dashed color-mix(in oklab, var(--gold) 50%, transparent);
+  overflow: hidden;
+  box-shadow: 0 12px 28px -16px color-mix(in oklab, var(--wine-deep) 24%, transparent);
+}
+
 .gallery-tile img {
   transition: transform 500ms ease;
 }

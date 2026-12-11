@@ -892,7 +892,17 @@ function Index() {
         </div>
         <div className="container site-footer__bottom">
           <span>© {new Date().getFullYear()} Iconic Unisex Salon</span>
-          <span>Made with care, for every version of you.</span>
+          <span>
+            Made by{' '}
+            <a
+              href="https://gadhavi.me"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-4 hover:opacity-80"
+            >
+              Alaiya technologies
+            </a>
+          </span>
         </div>
       </footer>
       <a
