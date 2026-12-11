@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select";
 import colourAsset from "@/assets/iconic-salon-colour.webp";
 import interiorAsset from "@/assets/iconic-salon-interior.webp";
+import heroVideoAsset from "@/assets/hero-salon.mp4";
 import receptionAsset from "@/assets/iconic-salon-reception.webp";
 import stylistAsset from "@/assets/iconic-salon-stylist.webp";
 import aboutLilyTl from "@/assets/about-lily-tl.png";
@@ -303,6 +304,16 @@ function Index() {
   const [serviceSlideIndex, setServiceSlideIndex] = useState(0);
   const [isServiceCarouselPaused, setIsServiceCarouselPaused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [heroMuted, setHeroMuted] = useState(true);
+  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setHeaderScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -451,13 +462,32 @@ function Index() {
 
       <main className="salon-pages">
         <section className="salon-hero salon-panel" aria-labelledby="hero-title">
-          <img className="salon-hero__image" src={interiorAsset} alt="Warm, arched mirrors and styling chairs inside a modern salon" />
+          <video
+            ref={heroVideoRef}
+            className="salon-hero__image"
+            src={heroVideoAsset}
+            autoPlay
+            loop
+            muted={heroMuted}
+            playsInline
+          />
+          <button
+            type="button"
+            className="salon-hero__mute"
+            aria-label={heroMuted ? "Unmute background video" : "Mute background video"}
+            onClick={() => {
+              const next = !heroMuted;
+              setHeroMuted(next);
+              if (heroVideoRef.current) {
+                heroVideoRef.current.muted = next;
+              }
+            }}
+          >
+            {heroMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+            <span>{heroMuted ? "Muted" : "Sound on"}</span>
+          </button>
           <div className="salon-hero__content container">
-            <p className="eyebrow eyebrow--gold"><span /> A little more you</p>
             <h1 id="hero-title">A look that<br />feels like you.</h1>
-            <p className="salon-hero__lede">
-              Haircuts, colour, care and beauty rituals for every version of you. Come in for a refresh, leave feeling unmistakably yourself.
-            </p>
             <div className="salon-hero__actions">
               <Button asChild size="lg" className="hero-primary-button">
                 <a href="#booking">Book a visit <ArrowRight /></a>
