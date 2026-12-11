@@ -30,6 +30,9 @@ import colourAsset from "@/assets/iconic-salon-colour.webp";
 import interiorAsset from "@/assets/iconic-salon-interior.webp";
 import receptionAsset from "@/assets/iconic-salon-reception.webp";
 import stylistAsset from "@/assets/iconic-salon-stylist.webp";
+import aboutLilyTl from "@/assets/about-lily-tl.png";
+import aboutLilyBr from "@/assets/about-lily-br.png";
+import serviceFlatlayAsset from "@/assets/service-flatlay.jpg";
 import reelFourAsset from "@/assets/iconic-reel-owner-04.mp4";
 import reelFiveAsset from "@/assets/iconic-reel-owner-05.mp4";
 import reelSixAsset from "@/assets/iconic-reel-owner-06.mp4";
@@ -290,6 +293,8 @@ function AutoplayReel({ reel }: { reel: { number: string; video: string; poster?
 
 function Index() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("hair");
+  const [serviceSlideIndex, setServiceSlideIndex] = useState(0);
+  const [isServiceCarouselPaused, setIsServiceCarouselPaused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
 
@@ -323,6 +328,26 @@ function Index() {
   const [copyError, setCopyError] = useState(false);
   const [mapView, setMapView] = useState<"m" | "k">("m");
   const selectedGroup = serviceGroups.find((group) => group.id === activeCategory);
+
+  const serviceCarouselImages: Record<ServiceCategory, { src: string; alt: string }> = {
+    hair: { src: serviceFlatlayAsset, alt: "A white lily, burgundy comb, and precision salon shears" },
+    colour: { src: serviceFlatlayAsset, alt: "Tailored hair colour and glossing treatment" },
+    spa: { src: serviceFlatlayAsset, alt: "Calm, warm salon ritual tools and lily" },
+    skin: { src: serviceFlatlayAsset, alt: "Refreshing skin clean up and facial ritual" },
+    wax: { src: serviceFlatlayAsset, alt: "Gentle waxing and threading care" },
+    hands: { src: serviceFlatlayAsset, alt: "Manicure and pedicure self-care moment" },
+    bridal: { src: serviceFlatlayAsset, alt: "Bridal and occasion hair styling" },
+  };
+
+  useEffect(() => {
+    if (isServiceCarouselPaused) return;
+    const timer = window.setInterval(() => {
+      setServiceSlideIndex((prev) => (prev + 1) % serviceGroups.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [isServiceCarouselPaused]);
+
+  const activeCarouselGroup = serviceGroups[serviceSlideIndex] ?? serviceGroups[0];
   const allServices = serviceGroups
     .flatMap((group) => group.services)
     .filter((service, index, list) => list.findIndex((item) => item.name === service.name) === index);
@@ -446,6 +471,13 @@ function Index() {
         </div>
 
         <section id="about" className="about-section section-space">
+          <img
+            src={aboutLilyTl}
+            alt=""
+            aria-hidden="true"
+            className="about-flower about-flower--tl"
+            loading="lazy"
+          />
           <div className="container relative z-10 about-grid">
             <div className="about-copy">
               <p className="eyebrow"><span /> About Iconic</p>
@@ -476,11 +508,25 @@ function Index() {
               <div className="about-mosaic__seal" aria-label="A space made for you">
                 <span>Made for</span><strong>you</strong><Sparkles size={17} />
               </div>
+              <img
+                src={aboutLilyBr}
+                alt=""
+                aria-hidden="true"
+                className="about-flower about-flower--br"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>
 
         <section id="services" className="services-section section-space">
+          <img
+            src={aboutLilyTl}
+            alt=""
+            aria-hidden="true"
+            className="services-flower services-flower--top"
+            loading="lazy"
+          />
           <div className="container relative z-10">
             <div className="section-heading section-heading--row">
               <div>
@@ -493,7 +539,7 @@ function Index() {
             </div>
 
             <div className="service-tabs" role="tablist" aria-label="Service categories">
-              {serviceGroups.map((group) => (
+              {serviceGroups.map((group, index) => (
                 <Button
                   key={group.id}
                   type="button"
@@ -501,7 +547,10 @@ function Index() {
                   aria-selected={activeCategory === group.id}
                   variant={activeCategory === group.id ? "default" : "ghost"}
                   className={`service-tab ${activeCategory === group.id ? "service-tab--active" : ""}`}
-                  onClick={() => setActiveCategory(group.id)}
+                  onClick={() => {
+                    setActiveCategory(group.id);
+                    setServiceSlideIndex(index);
+                  }}
                 >
                   {group.label}
                 </Button>
@@ -517,44 +566,113 @@ function Index() {
                       <p>{selectedGroup.description}</p>
                     </div>
                     <div className="service-list">
-                      {selectedGroup.services.map((service) => (
-                        <article className="service-row" key={service.name}>
-                          <div className="service-row__main">
-                            <h3>{service.name}</h3>
-                            <p>{service.description}</p>
-                          </div>
-                          <div className="service-row__action">
-                            <strong>{service.price}</strong>
-                            <Button
-                              asChild
-                              variant="ghost"
-                              size="sm"
-                              className="service-book-link"
-                              onClick={() => chooseService(service.name)}
-                            >
-                              <a
-                                href={`https://wa.me/917711811818?text=${encodeURIComponent(
-                                  `Hello Iconic Unisex Salon, I’d like to book *${service.name}* (${service.price} — ${service.description}). Please let me know your available slots.`
-                                )}`}
-                                target="_blank"
-                                rel="noreferrer"
-                                aria-label={`Book ${service.name} on WhatsApp`}
+                      {selectedGroup.services.map((service) => {
+                        const [descText, durationText] = service.description.split(" · ");
+                        return (
+                          <article className="service-row" key={service.name}>
+                            <div className="service-row__main">
+                              <h3>{service.name}</h3>
+                              <p>{descText}</p>
+                            </div>
+                            <div className="service-row__action">
+                              {durationText ? <span className="service-row__duration">{durationText}</span> : null}
+                              <strong>{service.price}</strong>
+                              <Button
+                                asChild
+                                variant="ghost"
+                                size="sm"
+                                className="service-book-link"
+                                onClick={() => chooseService(service.name)}
                               >
-                                Book <ArrowRight size={15} />
-                              </a>
-                            </Button>
-                          </div>
-                        </article>
-                      ))}
+                                <a
+                                  href={`https://wa.me/917711811818?text=${encodeURIComponent(
+                                    `Hello Iconic Unisex Salon, I’d like to book *${service.name}* (${service.price} — ${service.description}). Please let me know your available slots.`
+                                  )}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label={`Book ${service.name} on WhatsApp`}
+                                >
+                                  Book <ArrowRight size={15} />
+                                </a>
+                              </Button>
+                            </div>
+                          </article>
+                        );
+                      })}
                     </div>
                     <p className="price-note">Colour and treatment prices vary by hair length and finish. We’ll confirm your price before we begin.</p>
                   </>
                 ) : null}
               </div>
-              <figure className="service-photo">
-                <img src={stylistAsset} alt="A stylist working carefully on a client's haircut" loading="lazy" />
-                <figcaption><span>01 / 07</span> Considered care, from the first hello.</figcaption>
-              </figure>
+              <div className="service-media-stack">
+                <figure
+                  className="service-photo"
+                  onMouseEnter={() => setIsServiceCarouselPaused(true)}
+                  onMouseLeave={() => setIsServiceCarouselPaused(false)}
+                >
+                  <div className="service-carousel__slides">
+                    {serviceGroups.map((group, idx) => {
+                      const media = serviceCarouselImages[group.id];
+                      const isActive = idx === serviceSlideIndex;
+                      return (
+                        <img
+                          key={group.id}
+                          src={media.src}
+                          alt={media.alt}
+                          className={`service-carousel__img ${isActive ? "is-active" : ""}`}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                        />
+                      );
+                    })}
+                  </div>
+                  <figcaption className="service-carousel__overlay">
+                    <div className="service-carousel__header">
+                      <span className="service-carousel__count">
+                        {String(serviceSlideIndex + 1).padStart(2, "0")} / {String(serviceGroups.length).padStart(2, "0")}
+                      </span>
+                      <button
+                        type="button"
+                        className="service-carousel__cat"
+                        onClick={() => setActiveCategory(activeCarouselGroup.id)}
+                      >
+                        {activeCarouselGroup.label}
+                      </button>
+                    </div>
+                    <div className="service-carousel__prices" key={activeCarouselGroup.id}>
+                      {activeCarouselGroup.services.slice(0, 4).map((item) => (
+                        <div className="service-carousel__price-pill" key={item.name}>
+                          <span>{item.name}</span>
+                          <strong>{item.price}</strong>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="service-carousel__dots" role="tablist" aria-label="Service photo carousel">
+                      {serviceGroups.map((group, idx) => (
+                        <button
+                          key={group.id}
+                          type="button"
+                          aria-label={`Show ${group.label}`}
+                          className={`service-carousel__dot ${idx === serviceSlideIndex ? "is-active" : ""}`}
+                          onClick={() => {
+                            setServiceSlideIndex(idx);
+                            setActiveCategory(group.id);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </figcaption>
+                </figure>
+                {selectedGroup && selectedGroup.services.length >= 5 ? (
+                  <figure className="service-photo-secondary">
+                    <img
+                      src={stylistAsset}
+                      alt="A stylist shaping and finishing a client's hair"
+                      loading="lazy"
+                    />
+                    <figcaption>Tailored to your hair.</figcaption>
+                  </figure>
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
